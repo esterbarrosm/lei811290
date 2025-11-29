@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Treino - Lacunas</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        padding: 40px;
+        line-height: 1.8;
+        font-size: 20px;
+    }
+
+    .container {
+        background: #fff;
+        border-radius: 12px;
+        padding: 30px;
+        max-width: 900px;
+        margin: auto;
+        box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    }
+
+    input {
+        border: 2px solid #ccc;
+        border-radius: 6px;
+        padding: 6px;
+        font-size: 18px;
+        min-width: 130px;
+        transition: 0.2s;
+    }
+
+    input.correto {
+        background: #6ed96e;
+        border-color: #34a334;
+        color: #000;
+        font-weight: bold;
+    }
+
+    input.errado {
+        background: #ff8a8a;
+        border-color: #cc0000;
+        color: #000;
+        font-weight: bold;
+    }
+
+    .contador {
+        margin-top: 30px;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Art. 118 – Da Acumulação</h2>
+
+<p>
+CAPÍTULO III – Da Acumulação<br><br>
+
+Art. 118. Ressalvados os casos previstos na Constituição, é vedada a acumulação remunerada de cargos públicos.<br><br>
+
+§ 1º A proibição de acumular estende-se a cargos, empregos e funções em 
+<input autocomplete="off" spellcheck="false" type="text" id="resposta1">,
+<input autocomplete="off" spellcheck="false" type="text" id="resposta2">,
+<input autocomplete="off" spellcheck="false" type="text" id="resposta3">,
+<input autocomplete="off" spellcheck="false" type="text" id="resposta4"> 
+da União, do Distrito Federal, dos Estados, dos Territórios e dos Municípios.<br><br>
+
+§ 2º A acumulação de cargos, ainda que lícita, fica condicionada à comprovação da 
+<input autocomplete="off" spellcheck="false" type="text" id="resposta5">.<br><br>
+
+§ 3º Considera-se acumulação proibida a percepção de 
+<input autocomplete="off" spellcheck="false" type="text" id="resposta6"> 
+de cargo ou emprego público 
+<input autocomplete="off" spellcheck="false" type="text" id="resposta7"> 
+com 
+<input autocomplete="off" spellcheck="false" type="text" id="resposta8">, 
+salvo quando os cargos de que decorram essas 
+<input autocomplete="off" spellcheck="false" type="text" id="resposta9"> 
+forem na atividade.<br><br>
+
+</p>
+
+<div class="contador">
+    Acertos: <span id="acertos">0</span> de 9
+</div>
+
+</div>
+
+<script>
+const respostasCorretas = {
+    resposta1: "autarquias",
+    resposta2: "fundações públicas",
+    resposta3: "empresas públicas",
+    resposta4: "sociedades de economia mista",
+    resposta5: "compatibilidade de horários",
+    resposta6: "vencimento",
+    resposta7: "efetivo",
+    resposta8: "proventos da inatividade",
+    resposta9: "remunerações"
+};
+
+function atualizarContador() {
+    let acertos = 0;
+    for (let id in respostasCorretas) {
+        const input = document.getElementById(id);
+        if (input.value.trim().toLowerCase() === respostasCorretas[id]) {
+            acertos++;
+        }
+    }
+    document.getElementById("acertos").textContent = acertos;
+}
+
+for (let id in respostasCorretas) {
+    const input = document.getElementById(id);
+
+    input.addEventListener("input", function () {
+        let resposta = input.value.trim().toLowerCase();
+        let correta = respostasCorretas[id];
+
+        input.classList.remove("correto", "errado");
+
+        if (resposta === "") {
+            input.classList.remove("correto", "errado");
+            atualizarContador();
+            return;
+        }
+
+        if (resposta === correta) {
+            input.classList.add("correto");
+        } else {
+            input.classList.add("errado");
+        }
+
+        atualizarContador();
+    });
+}
+</script>
+
+</body>
+</html>

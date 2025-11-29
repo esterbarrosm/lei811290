@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Treino - Lacunas</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        padding: 40px;
+        line-height: 1.8;
+        font-size: 20px;
+    }
+
+    .container {
+        background: #fff;
+        border-radius: 12px;
+        padding: 30px;
+        max-width: 900px;
+        margin: auto;
+        box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    }
+
+    input {
+        border: 2px solid #ccc;
+        border-radius: 6px;
+        padding: 6px;
+        font-size: 18px;
+        min-width: 130px;
+        transition: 0.2s;
+    }
+
+    input.correto {
+        background: #6ed96e;
+        border-color: #34a334;
+        color: #000;
+        font-weight: bold;
+    }
+
+    input.errado {
+        background: #ff8a8a;
+        border-color: #cc0000;
+        color: #000;
+        font-weight: bold;
+    }
+
+    .contador {
+        margin-top: 30px;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Art. 116 – Deveres do Servidor</h2>
+
+<p>
+I - exercer com zelo e 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta1"> 
+as atribuições do cargo;<br>
+
+II - ser leal 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta2"> 
+a que servir;<br>
+
+III - observar as normas 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta3">;<br>
+
+IV - cumprir as ordens superiores, exceto quando 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta4">;<br><br>
+
+V - atender com presteza:<br>
+a) ao público em geral, prestando as informações requeridas, ressalvadas as 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta5">;<br>
+
+c) às requisições para a defesa da 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta6">;<br><br>
+
+VI – levar as 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta7"> 
+de que tiver ciência em razão do 
+
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta8"> 
+ao conhecimento da 
+
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta9"> 
+ou, quando houver suspeita de
+
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta10"> 
+desta, ao conhecimento de outra 
+
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta11"> 
+para apuração;<br><br>
+
+VII – zelar pela economia do 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta12"> 
+e a conservação do 
+
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta13">;<br>
+
+VIII – guardar sigilo sobre 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta14">;<br>
+
+IX – manter conduta 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta15"> 
+com a moralidade 
+
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta16">;<br>
+
+X – ser assíduo e 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta17"> 
+ao serviço;<br>
+
+XI – tratar com 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta18"> 
+as pessoas;<br>
+
+XII – representar contra 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta19">, omissão ou 
+
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta20"> 
+de poder.<br><br>
+
+<b>Parágrafo único.</b> A representação de que trata o 
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta21"> 
+será encaminhada pela via 
+
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta22"> 
+e apreciada pela 
+
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta23"> 
+àquela contra a qual é 
+
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta24">, 
+assegurando-se ao representando 
+
+<input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" id="resposta25">.
+</p>
+
+<div class="contador">
+    Acertos: <span id="acertos">0</span> de 25
+</div>
+
+</div>
+
+<script>
+const respostasCorretas = {
+    resposta1: "dedicação",
+    resposta2: "às instituições",
+    resposta3: "legais e regulamentares",
+    resposta4: "manifestamente ilegais",
+    resposta5: "protegidas por sigilo",
+    resposta6: "fazenda pública",
+    resposta7: "irregularidades",
+    resposta8: "cargo",
+    resposta9: "autoridade superior",
+    resposta10: "envolvimento",
+    resposta11: "autoridade competente",
+    resposta12: "material",
+    resposta13: "patrimônio público",
+    resposta14: "assunto da repartição",
+    resposta15: "compatível",
+    resposta16: "administrativa",
+    resposta17: "pontual",
+    resposta18: "urbanidade",
+    resposta19: "ilegalidade",
+    resposta20: "abuso",
+    resposta21: "inciso xii",
+    resposta22: "hierárquica",
+    resposta23: "autoridade superior",
+    resposta24: "formulada",
+    resposta25: "ampla defesa"
+};
+
+function atualizarContador() {
+    let acertos = 0;
+    for (let id in respostasCorretas) {
+        const input = document.getElementById(id);
+        if (input.value.trim().toLowerCase() === respostasCorretas[id]) {
+            acertos++;
+        }
+    }
+    document.getElementById("acertos").textContent = acertos;
+}
+
+for (let id in respostasCorretas) {
+    const input = document.getElementById(id);
+
+    input.addEventListener("input", function () {
+        let resposta = input.value.trim().toLowerCase();
+        let correta = respostasCorretas[id];
+
+        input.classList.remove("correto", "errado");
+
+        if (resposta === "") {
+            input.style.minWidth = "130px";
+            return;
+        }
+
+        if (resposta === correta) {
+            input.classList.add("correto");
+        } else {
+            input.classList.add("errado");
+        }
+
+        atualizarContador();
+    });
+}
+</script>
+
+</body>
+</html>

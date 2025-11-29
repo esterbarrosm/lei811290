@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Treino - Lacunas</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        padding: 40px;
+        line-height: 1.8;
+        font-size: 20px;
+    }
+
+    .container {
+        background: #fff;
+        border-radius: 12px;
+        padding: 30px;
+        max-width: 900px;
+        margin: auto;
+        box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    }
+
+    input {
+        border: 2px solid #ccc;
+        border-radius: 6px;
+        padding: 6px;
+        font-size: 18px;
+        min-width: 130px;
+        transition: 0.2s;
+    }
+
+    input.correto {
+        background: #6ed96e;
+        border-color: #34a334;
+        color: #000;
+        font-weight: bold;
+    }
+
+    input.errado {
+        background: #ff8a8a;
+        border-color: #cc0000;
+        color: #000;
+        font-weight: bold;
+    }
+
+    .contador {
+        margin-top: 30px;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Art. 119 – Exercício de Cargo</h2>
+
+<p>
+Art. 119. O servidor não poderá exercer 
+<input autocomplete="off" type="text" id="resposta1"> cargo em 
+<input autocomplete="off" type="text" id="resposta2">,
+exceto no caso previsto no parágrafo único do 
+<input autocomplete="off" type="text" id="resposta3"> , nem ser 
+<input autocomplete="off" type="text" id="resposta4">
+pela participação em 
+<input autocomplete="off" type="text" id="resposta5"> coletiva.<br><br>
+
+Parágrafo único. O disposto neste artigo não se aplica à 
+<input autocomplete="off" type="text" id="resposta6">
+pela participação em conselhos de 
+<input autocomplete="off" type="text" id="resposta7"> das empresas
+públicas e sociedades de 
+<input autocomplete="off" type="text" id="resposta8">, suas subsidiárias e controladas,
+bem como quaisquer 
+<input autocomplete="off" type="text" id="resposta9"> ou entidades em que a 
+<input autocomplete="off" type="text" id="resposta10">, direta ou
+indiretamente, detenha participação no 
+<input autocomplete="off" type="text" id="resposta11">, observado o que, a
+respeito, dispuser legislação específica.
+</p>
+
+<div class="contador">
+    Acertos: <span id="acertos">0</span> de 11
+</div>
+
+</div>
+
+<script>
+const respostasCorretas = {
+    resposta1: "mais de um",
+    resposta2: "comissão",
+    resposta3: "art. 9º",
+    resposta4: "remunerado",
+    resposta5: "órgão de deliberação",
+    resposta6: "remuneração devida",
+    resposta7: "administração e fiscal",
+    resposta8: "economia mista",
+    resposta9: "empresas",
+    resposta10: "união",
+    resposta11: "capital social"
+};
+
+function atualizarContador() {
+    let acertos = 0;
+    for (let id in respostasCorretas) {
+        const input = document.getElementById(id);
+        if (input.value.trim().toLowerCase() === respostasCorretas[id]) {
+            acertos++;
+        }
+    }
+    document.getElementById("acertos").textContent = acertos;
+}
+
+for (let id in respostasCorretas) {
+    const input = document.getElementById(id);
+
+    input.addEventListener("input", function () {
+        let resposta = input.value.trim().toLowerCase();
+        let correta = respostasCorretas[id];
+
+        input.classList.remove("correto", "errado");
+
+        if (resposta === "") {
+            input.classList.remove("correto", "errado");
+            atualizarContador();
+            return;
+        }
+
+        if (resposta === correta) {
+            input.classList.add("correto");
+        } else {
+            input.classList.add("errado");
+        }
+
+        atualizarContador();
+    });
+}
+</script>
+
+</body>
+</html>
